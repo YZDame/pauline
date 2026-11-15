@@ -31,4 +31,6 @@ GitHub Actions 会在 `main` 分支每次推送后构建并发布到 [yzdame.git
 
 英文使用 Vercel 官方 `geist@1.9.0` 中的 Geist Serif Regular，WOFF2 随站点托管；许可证见 `public/fonts/Geist-LICENSE.txt`。翻译集中在 `src/lib/i18n.ts`。
 
+中文界面使用系统无衬线字体。Apple 设备使用 SF Pro 和苹方，其他平台使用可用的系统字体。
+
 只更新清单元数据、不重新处理图片时，运行 `python3 scripts/sync_catalog.py --metadata-only`。

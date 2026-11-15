@@ -97,19 +97,6 @@ if (!reducedMotion.matches) {
       }
     });
   }, 2500);
-
-  document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((element) => {
-    gsap.to(element, {
-      yPercent: -4,
-      ease: "none",
-      scrollTrigger: {
-        trigger: element.closest("section") ?? element,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.3,
-      },
-    });
-  });
 }
 
 const yearSections = document.querySelectorAll<HTMLElement>("[data-year-section]");

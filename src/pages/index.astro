@@ -51,41 +51,41 @@ const collectionNotes: Record<string, string> = {
 <BaseLayout section="home">
   <section class="home-hero" aria-labelledby="home-title">
     <div class="hero-card">
-      <div class="hero-register" data-enter>
-        <span>Pauline Archive</span>
-        <span id="hero-catalog">{initial.catalog}</span>
+      <div class="hero-copy" data-enter>
+        <h1 id="home-title">{t("宝莲图鉴")}</h1>
+        <p class="hero-lead">{t("四册、八十八件鞋履手稿，从 2017 年的第一双到 2024 年的毕业篇。")}</p>
       </div>
-      <h1 id="home-title" data-enter>{t("宝莲图鉴")}</h1>
-      <p class="hero-lead" data-enter>{t("四册、八十八件鞋履手稿，从 2017 年的第一双到 2024 年的毕业篇。")}</p>
 
-      <a class="hero-specimen" id="hero-work-link" href={`${base}works/${initial.id}/`} data-enter aria-label={`${t("查看完整作品")} ${versionLabel(initial)}`}>
-        <span class="hero-specimen-drift" data-parallax>
+      <figure class="hero-figure" data-enter>
+        <a class="hero-specimen" id="hero-work-link" href={`${base}works/${initial.id}/`} aria-label={`${t("查看完整作品")} ${versionLabel(initial)}`}>
           <img id="hero-work-image" src={`${assetBase}${initial.image}`} alt={versionLabel(initial)} width="1600" height="1200" fetchpriority="high" />
-        </span>
-      </a>
+        </a>
+        <figcaption class="hero-work-meta" id="hero-work-meta">
+          <a id="hero-version" href={`${base}works/${initial.id}/`}>{shortWorkLabel(initial)}</a>
+          <span id="hero-catalog">{initial.catalog}</span>
+          <time id="hero-date" datetime={initial.creationDate ?? undefined}>{dateLabel(initial.creationDate, locale)}</time>
+        </figcaption>
+      </figure>
 
-      <div class="hero-work-meta" id="hero-work-meta" data-enter>
-        <a id="hero-version" href={`${base}works/${initial.id}/`}>{shortWorkLabel(initial)}</a>
-        <time id="hero-date" datetime={initial.creationDate ?? undefined}>{dateLabel(initial.creationDate, locale)}</time>
+      <div class="hero-actions" data-enter>
+        <div class="hero-volume-switch" role="group" aria-label={t("切换四册代表作品")}>
+          {volumes.map((volume, index) => (
+            <button
+              type="button"
+              data-volume={index}
+              data-image={`${assetBase}${volume.hero.image}`}
+              data-title={versionLabel(volume.hero)}
+              data-short-title={shortWorkLabel(volume.hero)}
+              data-date={dateLabel(volume.hero.creationDate, locale)}
+              data-raw-date={volume.hero.creationDate ?? ""}
+              data-url={`${base}works/${volume.hero.id}/`}
+              data-catalog={volume.hero.catalog}
+              aria-pressed={index === 0}
+            >{t(volume.name)}</button>
+          ))}
+        </div>
+        <a class="button hero-cta" href={`${base}gallery/`}>{t("进入照片墙")} <span aria-hidden="true">→</span></a>
       </div>
-
-      <div class="hero-volume-switch" role="group" aria-label={t("切换四册代表作品")} data-enter>
-        {volumes.map((volume, index) => (
-          <button
-            type="button"
-            data-volume={index}
-            data-image={`${assetBase}${volume.hero.image}`}
-            data-title={versionLabel(volume.hero)}
-            data-short-title={shortWorkLabel(volume.hero)}
-            data-date={dateLabel(volume.hero.creationDate, locale)}
-            data-raw-date={volume.hero.creationDate ?? ""}
-            data-url={`${base}works/${volume.hero.id}/`}
-            data-catalog={volume.hero.catalog}
-            aria-pressed={index === 0}
-          >{t(volume.name)}</button>
-        ))}
-      </div>
-      <a class="button hero-cta" href={`${base}gallery/`} data-enter>{t("进入照片墙")}</a>
     </div>
   </section>
 

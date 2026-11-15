@@ -39,11 +39,6 @@ const englishUrl = new URL(englishPath, Astro.site);
     <link rel="alternate" hreflang="x-default" href={chineseUrl} />
     {locale === "en" && <link rel="preload" href={geistSerifUrl} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" type="image/png" href={`${assetBase}favicon.png?v=shoe`} />
-    {locale === "zh" && <>
-      <link rel="preconnect" href="https://api.fontshare.com" />
-      <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-      <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
-    </>}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
